@@ -3,8 +3,23 @@
 const { exec } = require("child_process");
 const inquirer = require("inquirer");
 
+process.on('sigint', function() {
+  console.log('\nGracefully shutting down from SIGINT (Ctrl-C)');
+  process.exit();
+})
+
+exec(`ls .git`, (error, stdout, stderr) => {
+  if (error || stderr) {
+    console.log('Is git installed and are you in a git repository?')
+    console.log('^'.repeat(50))
+    process.exit();
+  }
+})
+
 exec("git branch", async (error, stdout, stderr) => {
   if (error) {
+    console.log('Is git installed and are you in a git repository?')
+    console.log('^'.repeat(50))
     console.error(error);
     return;
   }
