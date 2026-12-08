@@ -40,8 +40,19 @@ function toChoice(branch) {
   return { name: branch.name, value: branch.name };
 }
 
+// Readline waits about 500 ms after ESC to tell it apart from arrow keys,
+// so the exit comes with a short delay.
+function exitOnEscape(prompt) {
+  prompt.ui.rl.input.on("keypress", (_, key) => {
+    if (key?.name !== "escape") return;
+    prompt.ui.close();
+    console.log("");
+    process.exit();
+  });
+}
+
 async function askBranch(branches) {
-  const { branch } = await inquirer.prompt([
+  const prompt = inquirer.prompt([
     {
       type: "list",
       name: "branch",
@@ -49,6 +60,8 @@ async function askBranch(branches) {
       choices: branches.map(toChoice),
     },
   ]);
+  exitOnEscape(prompt);
+  const { branch } = await prompt;
   return branch;
 }
 
