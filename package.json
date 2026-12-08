@@ -6,7 +6,7 @@
   "author": "matias facio",
   "license": "MIT",
   "dependencies": {
-    "inquirer": "^8.2.0"
+    "inquirer": "^8.2.7"
   },
   "bin": {
     "execute": "gitdeletebranch.js"
