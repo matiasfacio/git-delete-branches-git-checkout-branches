@@ -13,7 +13,7 @@ It adds four commands:
 - `gcb`: pick a branch to checkout. A branch checked out in another worktree takes you to that worktree.
 - `go`: same as `gcb`. `go <branch>` goes to the branch's worktree if it has one, else checks it out.
 - `gdb`: pick branches to delete.
-- `tag`: runs `tag.js`.
+- `tag`: create and push a deploy tag (dev or stage) for the current branch.
 
 `gcb` and `go` are shell functions, because a script can't change the directory of your shell.
 
