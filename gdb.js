@@ -5,6 +5,7 @@ const execFile = promisify(require("child_process").execFile);
 const inquirer = require("inquirer");
 
 const CANCEL = "-cancel-";
+const PROTECTED_BRANCHES = ["main", "master"];
 
 process.on("SIGINT", () => {
   console.log("\nGracefully shutting down from SIGINT (Ctrl-C)");
@@ -38,6 +39,7 @@ function disabledChoice(name, reason) {
 // The current branch also has a worktree path (its own folder), so check it first.
 function toChoice(branch) {
   if (branch.isCurrent) return disabledChoice(branch.name, "current");
+  if (PROTECTED_BRANCHES.includes(branch.name)) return disabledChoice(branch.name, "protected");
   if (branch.worktree) return disabledChoice(branch.name, `worktree: ${branch.worktree}`);
   return { name: branch.name, value: branch.name };
 }

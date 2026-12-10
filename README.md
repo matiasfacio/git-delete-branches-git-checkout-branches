@@ -75,7 +75,7 @@ Shows all local branches. Move with the arrow keys and press Enter to check one 
 
 Shows all local branches with checkboxes. Select with Space, confirm with Enter, then answer the "Are you sure" question.
 
-- The current branch and branches checked out in a worktree are grayed out and can't be selected.
+- `main` and `master`, the current branch and branches checked out in a worktree are grayed out and can't be selected.
 - Branches are deleted with `git branch -D`, so **unmerged work is deleted too**. Only local branches are deleted, never the remote ones.
 - Select `-cancel-` (or nothing) to exit without deleting.
 
