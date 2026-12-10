@@ -14,7 +14,8 @@ unalias gcb gdb go tag 2>/dev/null
 # you to that worktree: gcb.js writes its path to GCB_CD_FILE and this runs cd.
 gcb() {
   local cd_file
-  cd_file=$(mktemp -t gcb) || return
+  # A template with XXXXXX: GNU mktemp (Linux) rejects "mktemp -t gcb".
+  cd_file=$(mktemp "${TMPDIR:-/tmp}/gcb.XXXXXX") || return
   GCB_CD_FILE=$cd_file node "$GIT_TOOLS_DIR/gcb.js" "$@"
   local target=$(<"$cd_file")
   rm -f "$cd_file"
